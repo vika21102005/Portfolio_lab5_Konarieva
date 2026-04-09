@@ -1,0 +1,585 @@
+:root{
+
+--color-primary:#3498db;
+--color-secondary:#2ecc71;
+--color-text:#333;
+--color-bg:#ffffff;
+
+--spacing-md:1rem;
+--spacing-lg:2rem;
+
+--transition-speed:0.3s;
+
+}
+
+.page{
+display:grid;
+
+grid-template-areas:
+"header"
+"content"
+"sidebar"
+"footer";
+
+grid-template-columns:1fr;
+
+gap:20px;
+padding:20px;
+}
+
+.header{
+grid-area:header;
+}
+
+.content{
+grid-area:content;
+}
+
+.sidebar{
+grid-area:sidebar;
+}
+
+.footer{
+grid-area:footer;
+}
+
+/* ===== GLOBAL RESET ===== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Poppins', Arial, sans-serif;
+
+    background-color: #f4f6f8;
+    color:var(--color-text);
+
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background-color: #0f172a;
+    color: white;
+
+    padding: 20px;
+
+    position: fixed;
+    width: 100%;
+    top: 0;
+
+    z-index: 1000;
+}
+
+main {
+    padding-top: 120px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+nav ul li a {
+
+    text-decoration: none;
+
+    color: white;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+
+    background-color: #3b82f6;
+
+}
+
+/* ===== SECTIONS ===== */
+
+section {
+
+    background: white;
+
+    margin-bottom: 30px;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+
+}
+
+h1, h2 {
+
+    color: #1e293b;
+
+}
+h2::after {
+
+    content: "";
+
+    display: block;
+
+    width: 60px;
+
+    height: 3px;
+
+    background: #3b82f6;
+
+    margin-top: 6px;
+
+}
+
+/* ===== PROJECT CARDS ===== */
+
+.projects-container{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-top:20px;
+
+}
+
+.project-card{
+
+background:white;
+
+border-radius:10px;
+
+padding:20px;
+
+width:300px;
+
+border:1px solid #ddd;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+transition:0.3s;
+
+}
+
+.project-card:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 25px rgba(0,0,0,0.15);
+
+}
+
+.project-card a{
+
+display:inline-block;
+
+margin-top:10px;
+
+text-decoration:none;
+
+background:#3b82f6;
+
+color:white;
+
+padding:8px 14px;
+
+border-radius:6px;
+
+transition:0.3s;
+
+}
+
+.project-card a:hover{
+
+background:#2563eb;
+
+}
+
+button,
+input[type="submit"] {
+
+    background: #3b82f6;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 20px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+button:hover,
+input[type="submit"]:hover {
+
+    background: #2563eb;
+
+}
+
+/* ===== TABLE ===== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+th,
+td {
+
+    padding: 10px;
+
+    border: 1px solid #ddd;
+
+}
+
+th {
+
+    background: #3b82f6;
+
+    color: white;
+
+}
+
+tr:nth-child(even) {
+
+    background: #f1f5f9;
+
+}
+
+tr:hover {
+
+    background: #e2e8f0;
+
+}
+
+/* ===== FORM ===== */
+
+label {
+
+    display: block;
+
+    margin-top: 15px;
+
+}
+
+input,
+textarea {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+}
+input:focus,
+textarea:focus {
+
+    border-color: #3b82f6;
+
+    outline: none;
+
+    box-shadow: 0 0 5px rgba(59,130,246,0.4);
+
+}
+
+blockquote {
+
+    max-height: 120px;
+
+    overflow: auto;
+
+}
+
+/* ===== BADGE (relative + absolute) ===== */
+
+.project-card{
+
+position: relative;
+
+}
+
+.badge{
+
+position: absolute;
+
+top: 10px;
+
+right: 10px;
+
+background: red;
+
+color: white;
+
+padding: 4px 8px;
+
+font-size: 0.7rem;
+
+border-radius: 4px;
+
+}
+
+footer {
+
+    text-align: center;
+
+    padding: 20px;
+
+    background: #0f172a;
+
+    color: white;
+
+}
+
+@media (min-width:1024px){
+
+.page{
+
+grid-template-areas:
+"header header"
+"sidebar content"
+"footer footer";
+
+grid-template-columns:250px 1fr;
+
+}
+
+}
+
+nav ul{
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:20px;
+
+list-style:none;
+padding:0;
+}
+
+a{
+
+transition:color 0.3s;
+
+}
+
+a:hover{
+
+color:var(--color-primary);
+
+}
+
+section{
+
+transition:transform 0.3s, box-shadow 0.3s;
+
+}
+
+section:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+main{
+
+animation:fadeIn 0.6s ease;
+
+}
+
+img{
+
+max-width:100%;
+
+height:auto;
+
+display:block;
+
+}
+
+h1{
+font-size:clamp(1.8rem,4vw,3rem);
+}
+
+h2{
+font-size:clamp(1.2rem,3vw,2rem);
+}
+
+body{
+font-size:clamp(0.9rem,1.5vw,1.1rem);
+}
+
+
+@media (min-width:768px){
+
+nav ul{
+justify-content:space-between;
+}
+
+}
+
+/* === СТИЛІ ДЛЯ ЛАБОРАТОРНОЇ РОБОТИ №5 === */
+
+/* Контейнер всього додатка */
+.todo-app {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Форма додавання */
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.todo-form input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.todo-form input:focus {
+    border-color: #007bff;
+}
+
+.todo-form button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.todo-form button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Список завдань */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Стан виконаного завдання (Важлива вимога ЛР!) */
+.task-item.completed {
+    opacity: 0.6;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Кнопка видалення */
+.delete-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background: #ff6b81;
+}
+
+/* Спінер завантаження */
+.loader {
+    text-align: center;
+    padding: 10px;
+    color: #007bff;
+    font-style: italic;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+/* Статистика */
+.todo-stats {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #555;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
